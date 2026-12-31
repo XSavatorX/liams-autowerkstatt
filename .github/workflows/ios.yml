@@ -1,0 +1,12 @@
+# Baut die App auf einem Mac von GitHub für den Simulator (ohne Apple-Konto). Das zeigt, ob alles kompiliert.
+name: iOS-App bauen
+on: [workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  bauen:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: xcodebuild -project ios/LiamsAutowerkstatt.xcodeproj -scheme LiamsAutowerkstatt -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build

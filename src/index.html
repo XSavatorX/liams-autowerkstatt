@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Liams Autowerkstatt</title>
+<meta name="claude:search" content="Autowerkstatt-Spiel für Kinder ab 3 Jahren: eines von 18 Fahrzeugen aus dem Spielzeugregal nehmen, waschen, reparieren, anmalen, ein Geschenk auspacken und mit einer Gastaste fahren. Unterwegs steigen Tiere in den Anhänger. Mit echten Geräuschen, Musik und Vorlesestimme, ohne Lesen, ohne Verlieren, ohne Werbung.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<style>/*STIL*/</style></head><body>
+<main id="menue" class="seite"><h1>Liams Autowerkstatt</h1><div id="autos"></div><button id="elternknopf">Für Eltern (gedrückt halten)</button></main>
+<section id="werkstatt" class="seite" hidden><svg id="buehne" tabindex="0" role="application" aria-label="Werkstatt. Die Eingabetaste macht den nächsten Schritt."><g id="hinter"></g><g id="auto"></g><g id="werkzeug"></g><g id="funken" pointer-events="none"></g><g id="zeiger" pointer-events="none"></g></svg>
+<div id="oben"><div id="stand" aria-hidden="true"></div><button id="satz" aria-live="polite" aria-label="Noch einmal vorlesen"></button></div><div id="leiste"></div><button id="weiter" class="gross" hidden aria-label="Weiter"></button></section>
+<section id="geschenk" class="seite" hidden><div id="strahlen"></div><div id="inhalt"></div></section>
+<section id="fahrt" class="seite" hidden><canvas id="leinwand"></canvas><div id="anzeige"><div id="weg"><i></i></div><div id="sterne"></div></div>
+<button id="tut" aria-label="Hupen"></button><button id="gas" aria-label="Gas geben"></button>
+<div id="ende" hidden><button id="zurwerkstatt" class="gross" style="background:#3b8df0" aria-label="In die Werkstatt"></button><button id="nochmal" class="gross" aria-label="Noch einmal fahren"></button></div></section>
+<section id="kiste" class="seite" hidden><div id="zahlen"></div><div id="regal"></div></section>
+<section id="eltern" class="seite" hidden><h2>Für Eltern</h2><div id="schalterliste"></div>
+<div class="zeile"><span>Spielzeit bis zur Pause</span><div class="stufen" id="zeiten"></div></div>
+<div class="zeile"><span>Spielstand löschen</span><button id="loesch">Löschen</button></div>
+<p>Das Spiel läuft ohne Internet. Es gibt keine Werbung, keine Käufe, keine Links, keine Anmeldung und keine Datensammlung. Der Spielstand bleibt auf diesem Gerät.</p>
+<p>Geräusche: CC0 (gemeinfrei) von Kenney, OpenGameArt und Freesound. Schrift: Fredoka, SIL Open Font License. Musik und Zeichnungen wurden für dieses Spiel gemacht.</p></section>
+<section id="pause" class="seite" hidden><div id="pausebild"></div><p>Das Auto schläft jetzt. Zeit für eine Pause!</p><button id="pausehalt">Eltern: gedrückt halten</button></section>
+<button class="rund" id="schatz" aria-label="Meine Geschenke"></button><button class="rund" id="heim" hidden aria-label="Zurück zum Regal"></button><button class="rund" id="laut" aria-label="Ton an oder aus"></button>
+<script>
+{
+/*SPIEL*/
+}
+</script></body></html>
