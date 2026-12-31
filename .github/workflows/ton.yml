@@ -1,0 +1,33 @@
+# Prüft den Ton des Spiels mit Safari im iPhone-Simulator. "alt" ist eine frühere Fassung zum Vergleich.
+name: Ton in Safari prüfen
+on:
+  workflow_dispatch:
+    inputs:
+      alt:
+        description: Commit der Vergleichsfassung
+        default: 51ffb08
+permissions:
+  contents: read
+jobs:
+  ton:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Seiten bauen und anbieten
+        env:
+          ALT: ${{ inputs.alt }}
+        run: |
+          mkdir -p seiten
+          git show "$ALT:docs/index.html" > a.html
+          node test/safari/seite.mjs a.html seiten/alt.html
+          node test/safari/seite.mjs docs/index.html seiten/neu.html
+          nohup python3 -m http.server 8123 -d seiten > /dev/null 2>&1 &
+      - name: In Safari testen
+        run: |
+          udid=$(xcrun simctl list devices available | grep -E "^ +iPhone" | head -1 | grep -oE '[0-9A-F-]{36}')
+          xcrun simctl bootstatus "$udid" -b > /dev/null
+          xcodebuild test -project test/safari/TonTest.xcodeproj -scheme TonTest -destination "id=$udid" CODE_SIGNING_ALLOWED=NO > lauf.txt 2>&1 || true
+          grep -E "ERGEBNIS|error:|failed|TEST " lauf.txt | cut -c1-3500

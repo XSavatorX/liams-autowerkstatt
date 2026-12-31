@@ -19,7 +19,7 @@ function wach() {
   try {
     if (ac && (ac.state === 'closed' || haengt())) { try { ac.close().catch(() => { }); } catch (e) { } ac = null; motorT = musikT = redet = null; musikZiel = -1; schleifen = {}; letzteT = {}; laedt = {}; }
     if (!ac) {
-      const K_ = window.AudioContext || window.webkitAudioContext; try { ac = new K_({ latencyHint: 'balanced' }); } catch (e) { ac = new K_(); }
+      ac = new (window.AudioContext || window.webkitAudioContext)();
       const l = ac.createDynamicsCompressor(), aus = ac.createGain(); l.threshold.value = -10; l.knee.value = 12; l.ratio.value = 6; l.attack.value = .004; l.release.value = .25;
       aus.gain.value = .8; l.connect(aus).connect(ac.destination); busT = ac.createGain(); busM = ac.createGain(); busS = ac.createGain(); for (const b of [busT, busM, busS]) b.connect(l); busM.gain.value = 0;
       for (const k in TOENE) hole(k, TOENE[k]);
