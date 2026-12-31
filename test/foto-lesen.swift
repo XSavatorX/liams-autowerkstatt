@@ -15,6 +15,13 @@ for richtung in [CGImagePropertyOrientation.up, .left, .right] {
     try VNImageRequestHandler(cgImage: bild, orientation: richtung).perform([suche])
     text = (suche.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: " | ")
     print("\(pfad): \(bild.width)x\(bild.height), Richtung \(richtung.rawValue), Text: \(text)")
-    if text.lowercased().contains("werkstatt") { exit(0) }
+    if let treffer = (suche.results ?? []).first(where: { $0.topCandidates(1).first?.string.lowercased().contains("werkstatt") == true }) {
+        // Liegt das Spiel quer, steht der Titel im hochkant gespeicherten Foto senkrecht (Rahmen höher als breit).
+        let k = treffer.boundingBox, gedreht = richtung != .up
+        let breit = k.width * CGFloat(gedreht ? bild.height : bild.width), hoch = k.height * CGFloat(gedreht ? bild.width : bild.height)
+        let quer = (hoch > breit) != gedreht || bild.width > bild.height
+        print("\(pfad): Titelrahmen \(Int(breit))x\(Int(hoch)), Querformat: \(quer ? "ja" : "NEIN")")
+        exit(quer ? 0 : 1)
+    }
 }
 exit(1)
