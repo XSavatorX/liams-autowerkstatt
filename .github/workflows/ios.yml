@@ -1,4 +1,4 @@
-# Baut die App auf einem Mac von GitHub für den Simulator (ohne Apple-Konto). Das zeigt, ob alles kompiliert.
+# Baut die App auf einem Mac von GitHub (ohne Apple-Konto), startet sie im iPhone- und iPad-Simulator und macht Fotos davon.
 name: iOS-App bauen
 on: [workflow_dispatch]
 permissions:
@@ -6,7 +6,32 @@ permissions:
 jobs:
   bauen:
     runs-on: macos-26
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: xcodebuild -project ios/LiamsAutowerkstatt.xcodeproj -scheme LiamsAutowerkstatt -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
+      - name: App bauen
+        run: |
+          xcodebuild -version
+          xcodebuild -project ios/LiamsAutowerkstatt.xcodeproj -scheme LiamsAutowerkstatt -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath bau CODE_SIGNING_ALLOWED=NO build
+      - name: App im Simulator starten
+        run: |
+          mkdir -p fotos
+          app=$(ls -d bau/Build/Products/Debug-iphonesimulator/*.app)
+          id=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")
+          for art in iPhone iPad; do
+            udid=$(xcrun simctl list devices available | grep -E "^ +$art" | head -1 | grep -oE '[0-9A-F-]{36}')
+            xcrun simctl bootstatus "$udid" -b
+            xcrun simctl install "$udid" "$app"
+            pid=$(xcrun simctl launch "$udid" "$id" | awk '{print $NF}')
+            sleep 25
+            xcrun simctl io "$udid" screenshot "fotos/$art.png"
+            # Läuft die App noch? Sonst ist sie abgestürzt.
+            kill -0 "$pid" && echo "$art: App läuft"
+            xcrun simctl shutdown "$udid"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fotos
+          path: fotos
+          retention-days: 7
