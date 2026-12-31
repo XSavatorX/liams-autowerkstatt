@@ -30,7 +30,7 @@ jobs:
             xcrun simctl shutdown "$udid"
           done
       - name: Startbild auf den Fotos prüfen
-        run: for f in fotos/*.png; do swift test/foto-lesen.swift "$f"; done
+        run: schlecht=0; for f in fotos/*.png; do swift test/foto-lesen.swift "$f" || schlecht=1; done; exit $schlecht
       - uses: actions/upload-artifact@v4
         if: always()
         with:

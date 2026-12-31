@@ -46,7 +46,7 @@ $('heim').onclick = () => { ton('tipp'); menue(); };
 let BR = 800, HO = 400, gedreht = false;
 function masse() {
   const k = document.documentElement, klein = (a, b) => b > 0 ? Math.min(a, b) : a, w = klein(innerWidth || 800, k.clientWidth), h = klein(innerHeight || 400, k.clientHeight); // als Web-App meldet das iPhone innerHeight größer als die sichtbare Seite
-   gedreht = !App && h > w && matchMedia('(pointer:coarse)').matches; [BR, HO] = gedreht ? [h, w] : [w, h];
+   gedreht = h > w && matchMedia('(pointer:coarse)').matches; [BR, HO] = gedreht ? [h, w] : [w, h];
   k.classList.toggle('gedreht', gedreht); k.classList.toggle('hoch', BR <= HO); k.classList.toggle('flach', HO <= 480); k.style.setProperty('--w', BR / 100 + 'px'); k.style.setProperty('--h', HO / 100 + 'px');
 }
 masse();
