@@ -13,9 +13,9 @@ t.build_configurations.each do |c|
     'MARKETING_VERSION' => '1.0', 'CURRENT_PROJECT_VERSION' => '1', 'SWIFT_VERSION' => '5.0',
     'GENERATE_INFOPLIST_FILE' => 'YES', 'INFOPLIST_FILE' => 'App/Info.plist',
     'INFOPLIST_KEY_CFBundleDisplayName' => 'Autowerkstatt', 'INFOPLIST_KEY_LSApplicationCategoryType' => 'public.app-category.games',
-    'INFOPLIST_KEY_UIStatusBarHidden' => 'YES', 'INFOPLIST_KEY_UIRequiresFullScreen' => 'YES',
-    'INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone' => 'UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight',
-    'INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad' => 'UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight',
+    'INFOPLIST_KEY_UIStatusBarHidden' => 'YES', 
+    'INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone' => 'UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight',
+    'INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad' => 'UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight',
     'ASSETCATALOG_COMPILER_APPICON_NAME' => 'AppIcon', 'TARGETED_DEVICE_FAMILY' => '1,2', 'CODE_SIGN_STYLE' => 'Automatic', 'DEVELOPMENT_LANGUAGE' => 'de')
 end
 p.root_object.development_region = 'de'

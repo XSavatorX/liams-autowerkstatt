@@ -29,5 +29,5 @@ jobs:
         run: |
           udid=$(xcrun simctl list devices available | grep -E "^ +iPhone" | head -1 | grep -oE '[0-9A-F-]{36}')
           xcrun simctl bootstatus "$udid" -b > /dev/null
-          xcodebuild test -project test/safari/TonTest.xcodeproj -scheme TonTest -destination "id=$udid" CODE_SIGNING_ALLOWED=NO > lauf.txt 2>&1 || true
+          xcodebuild test -project test/safari/TonTest.xcodeproj -scheme TonTest -only-testing:TonTest/TonTest -destination "id=$udid" CODE_SIGNING_ALLOWED=NO > lauf.txt 2>&1 || true
           grep -E "ERGEBNIS|error:|failed|TEST " lauf.txt | cut -c1-3500

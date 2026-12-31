@@ -24,3 +24,24 @@ final class TonTest: XCTestCase {
         }
     }
 }
+
+/// Dreht das Gerät in der iOS-App und prüft, dass das Spiel beiden Richtungen folgt und nichts abgeschnitten ist.
+final class DrehTest: XCTestCase {
+    func testDrehen() throws {
+        let app = XCUIApplication(bundleIdentifier: "de.beispiel.autowerkstatt")
+        app.launch()
+        XCTAssertTrue(app.webViews.buttons["Taxi"].firstMatch.waitForExistence(timeout: 60))
+        for (name, lage) in [("hochkant", UIDeviceOrientation.portrait), ("quer", .landscapeLeft), ("wieder hochkant", .portrait)] {
+            XCUIDevice.shared.orientation = lage
+            sleep(4)
+            let bild = app.windows.firstMatch.frame
+            print("ERGEBNIS \(name): Fenster \(Int(bild.width))x\(Int(bild.height))")
+            XCTAssertEqual(bild.width > bild.height, name == "quer", "Das Spiel folgt der Drehung nicht")
+            for knopf in ["Auto", "Dampflok", "Ton an oder aus", "Meine Geschenke"] {
+                let k = app.webViews.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", knopf)).firstMatch
+                print("ERGEBNIS \(name): \(knopf) \(k.frame)")
+                XCTAssertTrue(k.exists && bild.insetBy(dx: -8, dy: -8).contains(k.frame), "\(knopf) liegt außerhalb")
+            }
+        }
+    }
+}

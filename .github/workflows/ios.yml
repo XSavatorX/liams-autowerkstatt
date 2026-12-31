@@ -6,7 +6,7 @@ permissions:
 jobs:
   bauen:
     runs-on: macos-26
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: App bauen
@@ -27,8 +27,11 @@ jobs:
             xcrun simctl io "$udid" screenshot "fotos/$art.png"
             # Läuft die App noch? Sonst ist sie abgestürzt.
             kill -0 "$pid" && echo "$art: App läuft"
+            xcodebuild test -project test/safari/TonTest.xcodeproj -scheme TonTest -destination "id=$udid" -only-testing:TonTest/DrehTest CODE_SIGNING_ALLOWED=NO > "$art.txt" 2>&1 && echo "$art: Drehen klappt" || { echo "$art: Drehen FEHLER"; touch dreh-fehler; }
+            grep -E "ERGEBNIS|error:" "$art.txt" | cut -c1-400
             xcrun simctl shutdown "$udid"
           done
+          test ! -e dreh-fehler
       - name: Startbild auf den Fotos prüfen
         run: schlecht=0; for f in fotos/*.png; do swift test/foto-lesen.swift "$f" || schlecht=1; done; exit $schlecht
       - uses: actions/upload-artifact@v4
