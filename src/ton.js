@@ -10,14 +10,20 @@ function hole(n, quelle, fertig) {
   ac.decodeAudioData(daten(quelle), b => { puffer[n] = b; laedt[n].forEach(f => f(b)); delete laedt[n]; }, () => { delete laedt[n]; });
 }
 const laeuft = () => ac && ac.state === 'running';
+/* Auf dem iPhone soll das Spiel auch bei stummgeschaltetem Klingelton zu hören sein, wie ein Video. Leise machen geht mit dem Knopf im Spiel. */
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
+let probe = null, takt = 0;
+/* Nach Anrufen oder langem Hintergrund meldet das iPhone manchmal "läuft", bleibt aber stumm. Dann das Ton-System neu starten. */
+function haengt() { if (!laeuft()) { probe = null; return false; } const j = performance.now(), c = ac.currentTime; if (!probe || probe.a !== ac) { probe = { a: ac, j, c }; return false; } if (j - probe.j < 1500) return false; const fest = c - probe.c < .1; probe = { a: ac, j, c }; return fest; }
 function wach() {
   try {
+    if (ac && (ac.state === 'closed' || haengt())) { try { ac.close().catch(() => { }); } catch (e) { } ac = null; motorT = musikT = redet = null; musikZiel = -1; schleifen = {}; letzteT = {}; laedt = {}; }
     if (!ac) {
       const K_ = window.AudioContext || window.webkitAudioContext; try { ac = new K_({ latencyHint: 'balanced' }); } catch (e) { ac = new K_(); }
       const l = ac.createDynamicsCompressor(), aus = ac.createGain(); l.threshold.value = -10; l.knee.value = 12; l.ratio.value = 6; l.attack.value = .004; l.release.value = .25;
       aus.gain.value = .8; l.connect(aus).connect(ac.destination); busT = ac.createGain(); busM = ac.createGain(); busS = ac.createGain(); for (const b of [busT, busM, busS]) b.connect(l); busM.gain.value = 0;
       for (const k in TOENE) hole(k, TOENE[k]);
-      setInterval(musikTakt, 200);
+      ac.onstatechange = () => { probe = null; musikTakt(); }; if (!takt) takt = setInterval(musikTakt, 200);
     }
     if (ac.state !== 'running') ac.resume().catch(() => { });
   } catch (e) { }

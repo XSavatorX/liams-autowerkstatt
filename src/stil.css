@@ -1,5 +1,6 @@
 *{box-sizing:border-box;min-width:0;margin:0}
 :root{--w:1vw;--h:1vh}
+html{background:#2b2350}
 html,body{height:100%;overflow:hidden;position:fixed;inset:0;width:100%}
 /* Handy hochkant: das ganze Spiel liegt quer, auch wenn die Drehsperre an ist. Größe und --w/--h setzt app.js. */
 .gedreht body{inset:0 auto auto 0;width:calc(100*var(--w));height:calc(100*var(--h));transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
@@ -35,7 +36,7 @@ svg{display:block}[hidden]{display:none!important}
 #autos svg{position:absolute;inset:0 2px -4px;width:calc(100% - 4px);height:calc(100% + 4px);transition:transform .15s;transform-origin:50% 100%}
 .hoch #autos{grid-template:repeat(6,minmax(0,1fr))/repeat(3,minmax(0,1fr))}
 #elternknopf{align-self:flex-end;margin-top:10px;height:44px;border-radius:22px;padding:0 16px;font-size:16px;background:linear-gradient(90deg,#ffc93c var(--p,0%),#ffffffb0 var(--p,0%));display:flex;align-items:center;gap:8px}
-.flach #menue h1{height:52px}.flach #elternknopf{position:absolute;right:calc(86px + var(--r));top:calc(18px + var(--t));margin:0}.flach #menue h1{margin-right:330px;text-align:left;justify-items:start;margin-left:92px}
+.flach #menue h1{height:52px;font-size:clamp(20px,calc(3.3*var(--w)),32px);white-space:nowrap}.flach #elternknopf{position:absolute;right:calc(86px + var(--r));top:calc(18px + var(--t));margin:0}.flach #menue h1{margin-right:330px;text-align:left;justify-items:start;margin-left:92px}
 
 /* Werkstatt */
 #buehne{width:100%;height:100%;outline:none;touch-action:none}

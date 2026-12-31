@@ -18,8 +18,8 @@ struct WerkstattApp: App {
 final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
-        // .ambient: Der Stummschalter am Gerät gilt auch für das Spiel, Musik der Eltern läuft weiter.
-        try? AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default)
+        // .playback: Das Spiel ist auch bei stummgeschaltetem Klingelton zu hören. Musik der Eltern läuft weiter.
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: .mixWithOthers)
         return true
     }
 }

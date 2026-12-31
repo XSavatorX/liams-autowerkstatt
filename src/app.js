@@ -45,7 +45,8 @@ $('heim').onclick = () => { ton('tipp'); menue(); };
 /* Bildmaße. Gespielt wird im Querformat: Hält man das Handy hochkant, wird das ganze Spiel um 90 Grad gedreht. */
 let BR = 800, HO = 400, gedreht = false;
 function masse() {
-  const w = innerWidth || 800, h = innerHeight || 400, k = document.documentElement; gedreht = !App && h > w && matchMedia('(pointer:coarse)').matches; [BR, HO] = gedreht ? [h, w] : [w, h];
+  const k = document.documentElement, klein = (a, b) => b > 0 ? Math.min(a, b) : a, w = klein(innerWidth || 800, k.clientWidth), h = klein(innerHeight || 400, k.clientHeight); // als Web-App meldet das iPhone innerHeight größer als die sichtbare Seite
+   gedreht = !App && h > w && matchMedia('(pointer:coarse)').matches; [BR, HO] = gedreht ? [h, w] : [w, h];
   k.classList.toggle('gedreht', gedreht); k.classList.toggle('hoch', BR <= HO); k.classList.toggle('flach', HO <= 480); k.style.setProperty('--w', BR / 100 + 'px'); k.style.setProperty('--h', HO / 100 + 'px');
 }
 masse();
@@ -185,7 +186,7 @@ bu.addEventListener('pointerdown', e => { e.preventDefault(); wach(); if (pid !=
 bu.addEventListener('pointermove', e => { if (e.pointerId === pid) { warte = 0; akt && akt.zieh && akt.zieh(ort(e)); } });
 for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) bu.addEventListener(t, e => { if (e.pointerId === pid) { pid = null; akt && akt.hoch && akt.hoch(); } });
 bu.addEventListener('keydown', e => { if (/^(Enter| )$/.test(e.key)) { e.preventDefault(); wach(); warte = 0; akt && akt.hilf(); } });
-addEventListener('contextmenu', e => e.preventDefault()); addEventListener('pointerdown', wach);
-document.addEventListener('visibilitychange', () => { if (document.hidden) { lass(); schweig(); merke(); ac && ac.suspend(); } else if (ac) ac.resume().catch(() => { }); });
+addEventListener('contextmenu', e => e.preventDefault()); for (const t of ['pointerdown', 'pointerup', 'touchend', 'click']) addEventListener(t, wach, true); // das iPhone gibt den Ton erst beim Loslassen frei
+document.addEventListener('visibilitychange', () => { if (document.hidden) { lass(); schweig(); merke(); ac && ac.suspend(); } else if (ac) { probe = null; ac.resume().catch(() => { }); } });
 const neuMessen = () => { masse(); mass(); if (F) F.mass(); }; addEventListener('resize', neuMessen); addEventListener('orientationchange', () => setTimeout(neuMessen, 350));
 lautBild(); mass(); menue();
