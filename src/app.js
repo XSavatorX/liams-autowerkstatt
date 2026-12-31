@@ -14,13 +14,14 @@ const PFEIL = '<svg viewBox="0 0 24 24"><path d="M4 12h15M12 5l7 7-7 7" fill="no
 const SCHL = '<path d="M14 82 52 46Q46 22 66 14L78 12 66 28 74 38 90 28Q92 50 74 58 66 62 60 58L26 94Q14 98 10 90Z" fill="#fff"/>';
 const Z_SCHWAMM = `<g transform="translate(50 50) scale(.72)">`, HAND = `<path d="M-9 72Q-36 46-31 36T-11 38V6Q-11-6-1-6T9 6V32Q21 25 27 35 40 29 44 42 57 40 57 54 56 88 38 102H8Z" fill="#ffe0c2" stroke="${I}" stroke-width="6" stroke-linejoin="round"/>`;
 const schwamm = B(-54, -34, 108, 66, 18, '#ffd23f') + '<g fill="#e3a21f"><circle cx="-26" cy="-10" r="8"/><circle cx="8" cy="-14" r="5"/><circle cx="30" cy="-2" r="8"/><circle cx="-4" cy="10" r="5"/></g><g fill="#fff" stroke="#8fd3f2" stroke-width="3"><circle cx="-36" cy="34" r="13"/><circle cx="-10" cy="40" r="16"/><circle cx="20" cy="38" r="14"/><circle cx="42" cy="32" r="10"/></g>';
-const brause = an => `<g transform="translate(0 -104)">${LN('M8-16Q70-40 74-150', 12, '#dfe5f0')}${P('M-58 4Q-54-40 0-40T58 4Z', '#ff6b5e')}${B(-64, 0, 128, 14, 7, '#dfe5f0')}${an ? [-46, -28, -9, 9, 28, 46].map((x, i) => `<ellipse class="tropf" cx="${x}" cy="30" rx="6" ry="13" fill="#5cc4ff" style="animation-delay:${-i * .13}s"/>`).join('') : ''}</g>`;
+const brause = an => `<g transform="translate(0 -120) scale(1.45)">${LN('M8-16Q70-40 74-150', 12, '#dfe5f0')}${P('M-58 4Q-54-40 0-40T58 4Z', '#ff6b5e')}${B(-64, 0, 128, 14, 7, '#dfe5f0')}${an ? [-46, -28, -9, 9, 28, 46].map((x, i) => `<ellipse class="tropf" cx="${x}" cy="30" rx="6" ry="13" fill="#5cc4ff" style="animation-delay:${-i * .13}s"/>`).join('') : ''}</g>`;
 $('weiter').innerHTML = $('nochmal').innerHTML = PFEIL;
 $('zurwerkstatt').innerHTML = `<svg viewBox="0 0 100 100">${SCHL}</svg>`;
 $('heim').innerHTML = `<svg width="34" viewBox="0 0 24 24"><path d="M2 12 12 3l10 9h-3v9h-5v-6h-4v6H5v-9Z" fill="#ff5a5f" stroke="${I}" stroke-width="1.800" stroke-linejoin="round"/></svg>`;
 $('schatz').innerHTML = `<svg width="38" viewBox="0 0 100 100">${P('M16 46H84V88H16Z', '#ff5a5f')}${P('M10 30H90V48H10Z', '#ff8a8a')}<path d="M50 30V88" stroke="#ffd23f" stroke-width="13"/><path d="M50 30Q18 30 26 14T50 30Q82 30 74 14T50 30Z" fill="#ffd23f" stroke="${I}" stroke-width="6"/></svg><b></b>`;
 $('gas').innerHTML = PFEIL; $('gas').insertAdjacentHTML('beforeend', `<div id="gashand"><svg viewBox="-44 -26 110 140"><g class="hand">${HAND}</g></svg></div>`);
 $('tut').innerHTML = `<svg viewBox="0 0 100 100">${P('M26 38H50L84 14V86L50 62H26Z', '#ff6b5e')}${K(20, 50, 14, '#fff')}</svg>`;
+$('tut').insertAdjacentHTML('beforeend', `<div id="tuthand" hidden><svg viewBox="-44 -26 110 140"><g class="hand">${HAND}</g></svg></div>`);
 $('sterne').innerHTML = `<svg width="30" viewBox="-18 -18 36 36"><path d="${stern}" fill="#ffd23f" stroke="${I}" stroke-width="2.500" stroke-linejoin="round"/></svg><span>0</span>`;
 const lautBild = () => { const an = SP.geraeusch || SP.musik || SP.stimme; $('laut').innerHTML = `<svg width="36" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9Z" fill="${I}"/>${an ? `<path d="M16 8.500q2.500 3.500 0 7M19 6q4.500 6 0 12" fill="none" stroke="${I}" stroke-width="2.200" stroke-linecap="round"/>` : '<path d="m16 9 6 6m0-6-6 6" stroke="#ff5a5f" stroke-width="3" stroke-linecap="round"/>'}</svg>`; };
 $('laut').onclick = () => { const an = !(SP.geraeusch || SP.musik || SP.stimme); SP.geraeusch = SP.musik = SP.stimme = an; merke(); lautBild(); if (an) { wach(); ton('pop'); } else { schweig(); motorAus(); } };
@@ -41,9 +42,17 @@ function menue() {
 $('autos').onclick = e => { const b = e.target.closest('button'); if (b) { wach(); ton('pop'); starte(b.dataset.k); } };
 $('heim').onclick = () => { ton('tipp'); menue(); };
 
+/* Bildmaße. Gespielt wird im Querformat: Hält man das Handy hochkant, wird das ganze Spiel um 90 Grad gedreht. */
+let BR = 800, HO = 400, gedreht = false;
+function masse() {
+  const w = innerWidth || 800, h = innerHeight || 400, k = document.documentElement; gedreht = !App && h > w && matchMedia('(pointer:coarse)').matches; [BR, HO] = gedreht ? [h, w] : [w, h];
+  k.classList.toggle('gedreht', gedreht); k.classList.toggle('hoch', BR <= HO); k.classList.toggle('flach', HO <= 480); k.style.setProperty('--w', BR / 100 + 'px'); k.style.setProperty('--h', HO / 100 + 'px');
+}
+masse();
+
 /* ---------- Bühne ---------- */
 const bu = $('buehne'), V = {};
-function mass() { const w = innerWidth || 400, h = innerHeight || 700, a = w / h; V.quer = a > 1; V.h = V.quer ? 540 : Math.max(660, 640 / a); V.b = V.h * a; V.x = 300 - V.b / 2; V.y = 400 - V.h * (V.quer ? .77 : .58); bu.setAttribute('viewBox', `${V.x} ${V.y} ${V.b} ${V.h}`); V.platz = V.quer ? [300 + Math.min(V.b / 2 - 80, 400), 330] : [300, 400 + V.h * .2]; if (V.quer && V.b < 860) V.platz = [300 + V.b / 2 - 74, 400]; }
+function mass() { const a = BR / HO; V.quer = a > 1; V.h = V.quer ? 540 : Math.max(660, 640 / a); V.b = V.h * a; V.x = 300 - V.b / 2; V.y = 400 - V.h * (V.quer ? .77 : .58); bu.setAttribute('viewBox', `${V.x} ${V.y} ${V.b} ${V.h}`); V.platz = V.quer ? [300 + Math.min(V.b / 2 - 80, 400), 330] : [300, 400 + V.h * .2]; if (V.quer && V.b < 860) V.platz = [300 + V.b / 2 - 74, 400]; }
 function raum(nass) {
   const o = V.y - 20, u = V.y + V.h + 20, wand = nass ? '#a9def5' : '#bde7d6', linie = nass ? '#8fcdea' : '#a5dac6'; let t = `<path d="M-1500 ${o}H2100V372H-1500Z" fill="${wand}"/>`;
   if (nass) { for (let y = 372; y > o; y -= 62) t += `<path d="M-1500 ${y}H2100" stroke="${linie}" stroke-width="5"/>`; for (let x = -900; x < 1500; x += 62) t += `<path d="M${x} ${o}V372" stroke="${linie}" stroke-width="5"/>`; t += [[-60, 60, 20], [20, 130, 12], [590, 40, 24], [650, 130, 14], [780, 80, 20], [-220, 110, 24]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity=".5" stroke="#fff" stroke-width="4"/>`).join(''); }
@@ -80,7 +89,8 @@ const sauber = () => { Z.flecken = null; const s = SP.autos[Z.auto]; if (s) s.dr
 function waschen(spuel) {
   const a = Z.flecken, D = qa('.dreck'), S = qa('.drauf'); a.forEach(o => o.l = 1); if (!spuel) S.innerHTML = a.map(o => `<g transform="translate(${o.x} ${o.y})" opacity="0">${schaum}</g>`).join('');
   sag(spuel ? 'Jetzt den Schaum abduschen!' : 'Wisch den Matsch weg!'); const setz = (p, an) => $('werkzeug').innerHTML = `<g transform="translate(${p.x} ${p.y})">${spuel ? brause(an) : schwamm}</g>`, ruh = () => setz({ x: V.platz[0], y: V.platz[1] + (spuel ? 70 : 0) }); ruh();
-  const reib = (p, m) => { let t = 0; a.forEach((o, i) => { if (o.l > 0 && Math.hypot(o.x - p.x, o.y - p.y) < 92) { t = 1; o.l -= m; const v = Math.max(0, o.l); if (spuel) S.children[i].setAttribute('opacity', v); else { D.children[i].setAttribute('opacity', v); S.children[i].setAttribute('opacity', 1 - v); } if (o.l <= 0) { ton('pop', .6); fuehl(); } } }); if (spuel) dauer('wasser', .5); else if (t && rnd() < .16) ton('schwamm', .55); if (a.every(o => o.l <= 0)) { akt = null; zeiger(); $('werkzeug').innerHTML = ''; if (spuel) sauber(); else { ton('blubber', .6); spaeter(() => waschen(true), 700); } } };
+  const reib = (p, m) => { let t = 0; const rest = a.filter(o => o.l > 0).length <= 2; a.forEach((o, i) => { // Der Strahl trifft breit. Die letzten zwei Flecken gehen überall mit weg, damit niemand suchen muss.
+    const da = Math.hypot(o.x - p.x, o.y - p.y) < (spuel ? 175 : 115); if (o.l > 0 && (da || rest)) { t = 1; o.l -= da ? m * (spuel ? 1.4 : 1) : m * .5; const v = o.l > 0 ? .5 + .5 * o.l : 0; /* Reste bleiben gut sichtbar */ if (spuel) S.children[i].setAttribute('opacity', v); else { D.children[i].setAttribute('opacity', v); S.children[i].setAttribute('opacity', 1 - v); } if (o.l <= 0) { ton('pop', .6); fuehl(); } } }); if (spuel) dauer('wasser', .5); else if (t && rnd() < .16) ton('schwamm', .55); if (a.every(o => o.l <= 0)) { akt = null; zeiger(); $('werkzeug').innerHTML = ''; if (spuel) sauber(); else { ton('blubber', .6); spaeter(() => waschen(true), 700); } } };
   let l; aktion({ wo: () => { const o = a.find(o => o.l > 0); return [o.x, o.y]; }, runter(p) { l = p; setz(p, 1); reib(p, .4); }, zieh(p) { setz(p, 1); reib(p, Math.min(.35, Math.hypot(p.x - l.x, p.y - l.y) / 130)); l = p; }, hoch: ruh, hilf() { const o = a.find(o => o.l > 0); setz(o, 1); reib(o, 1); } });
 }
 /* Waschanlage: ein Tipp, und das Tor fährt einmal übers Auto */
@@ -170,12 +180,12 @@ setInterval(() => { if (document.hidden || pausiert || !SP.zeit) return; if (++g
 halten($('pausehalt'), () => { pausiert = false; gespielt = 0; $('pause').hidden = true; if (F && F.ende) return; menue(); });
 
 /* ---------- Eingabe auf der Bühne ---------- */
-let pid = null; const ort = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(bu.getScreenCTM().inverse()); return { x: p.x, y: p.y }; };
+let pid = null; const ort = e => { const [x, y] = gedreht ? [e.clientY, HO - e.clientX] : [e.clientX, e.clientY]; return { x: V.x + x / BR * V.b, y: V.y + y / HO * V.h }; };
 bu.addEventListener('pointerdown', e => { e.preventDefault(); wach(); if (pid !== null) return; pid = e.pointerId; try { bu.setPointerCapture(pid); } catch (x) { } warte = 0; zeiger(); akt && akt.runter(ort(e)); });
 bu.addEventListener('pointermove', e => { if (e.pointerId === pid) { warte = 0; akt && akt.zieh && akt.zieh(ort(e)); } });
 for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) bu.addEventListener(t, e => { if (e.pointerId === pid) { pid = null; akt && akt.hoch && akt.hoch(); } });
 bu.addEventListener('keydown', e => { if (/^(Enter| )$/.test(e.key)) { e.preventDefault(); wach(); warte = 0; akt && akt.hilf(); } });
 addEventListener('contextmenu', e => e.preventDefault()); addEventListener('pointerdown', wach);
 document.addEventListener('visibilitychange', () => { if (document.hidden) { lass(); schweig(); merke(); ac && ac.suspend(); } else if (ac) ac.resume().catch(() => { }); });
-addEventListener('resize', () => { mass(); if (F) F.mass(); });
+const neuMessen = () => { masse(); mass(); if (F) F.mass(); }; addEventListener('resize', neuMessen); addEventListener('orientationchange', () => setTimeout(neuMessen, 350));
 lautBild(); mass(); menue();

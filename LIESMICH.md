@@ -22,4 +22,7 @@ Spiel für Kinder ab etwa 3 Jahren: Auto aussuchen, waschen, reparieren, anmalen
 ## Rechte
 - Code, Zeichnungen und Musik wurden für dieses Spiel neu gemacht.
 - Geräusche: CC0 1.0 (gemeinfrei), Quellen Kenney, OpenGameArt, Freesound, aus dem Paket `game-sound-effects` 0.2.6.
+- Musik: eigene Stücke, mit dem SoundFont FluidR3 GM (Frank Wen, MIT-Lizenz) als `src/musik/*.mp3` aufgenommen.
+- Vorlesestimme: computererzeugt mit Supertonic 3 (Supertone, Modell unter OpenRAIL-M). `src/stimme/saetze.json` ordnet jedem Satz seine Aufnahme zu.
+- Motor: Schleife aus einer CC0-Aufnahme.
 - Schrift Fredoka: SIL Open Font License 1.1, Text in `src/OFL-Fredoka.txt`.
