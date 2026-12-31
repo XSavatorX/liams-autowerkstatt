@@ -3,6 +3,7 @@
 Spiel für Kinder ab etwa 3 Jahren: Auto aussuchen, waschen, reparieren, anmalen, Geschenk auspacken, fahren.
 
 - `dist/index.html`: das fertige Spiel in einer Datei. Doppelklick genügt, Internet ist nicht nötig.
+- `docs/`: die Web-App für GitHub Pages. Eigenes Symbol, Vollbild, spielt nach dem ersten Öffnen auch ohne Internet. `node bau.mjs` erneuert sie.
 - `src/`: Quelltext, Geräusche und Schrift. Nach Änderungen `node bau.mjs` ausführen, das erneuert das Spiel und die App-Fassung.
 - `ios/`: Xcode-Projekt für iPhone und iPad (ab iOS 16).
 - `.github/workflows/ios.yml`: baut die App testweise auf einem Mac von GitHub.
