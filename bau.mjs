@@ -24,5 +24,5 @@ fs.writeFileSync(path.join(web,'sw.js'),`/* Legt das Spiel auf dem Gerät ab, da
 const LAGER='autowerkstatt-${version}',DATEIEN=['./','manifest.webmanifest','symbol-180.png','symbol-192.png','symbol-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(LAGER).then(c=>c.addAll(DATEIEN.map(d=>new Request(d,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('autowerkstatt-')&&n!==LAGER).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.open(LAGER).then(async c=>(e.request.mode==='navigate'?await c.match('./'):await c.match(e.request,{ignoreSearch:true}))||fetch(e.request)));});
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;if(new URL(e.request.url).pathname.startsWith(new URL('flitzer/',self.registration.scope).pathname))return;e.respondWith(caches.open(LAGER).then(async c=>(e.request.mode==='navigate'?await c.match('./'):await c.match(e.request,{ignoreSearch:true}))||fetch(e.request)));});
 `);console.log('docs/index.html',version);
